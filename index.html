@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRF Tecnologia, (c) 2025</title>
+    <style>
+        /* ===== RESET E BASE ===== */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #e5e5e5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* ===== JANELA PRINCIPAL ===== */
+        .window {
+            width: 920px;
+            background-color: #f4f4f4;
+            border: 1px solid #707070;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            display: flex;
+            flex-direction: column;
+            transition: opacity 0.2s;
+        }
+
+        /* ===== BARRA DE TÍTULO ===== */
+        .title-bar {
+            background-color: #ffffff;
+            padding: 4px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #d0d0d0;
+            font-size: 11px;
+            color: #333;
+        }
+
+        .title-bar-controls {
+            display: flex;
+            gap: 14px;
+            font-size: 12px;
+        }
+
+        .title-bar-controls span {
+            cursor: pointer;
+            color: #333;
+        }
+
+        /* ===== CABEÇALHO ===== */
+        .header {
+            background-color: #ffffff;
+            padding: 10px 18px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid #000;
+        }
+
+        .logo img {
+            height: 36px;
+            display: block;
+        }
+
+        .header-title {
+            font-weight: bold;
+            font-size: 15px;
+            color: #111;
+        }
+
+        /* ===== CONTEÚDO PRINCIPAL ===== */
+        .content {
+            display: flex;
+            padding: 12px 15px;
+            gap: 12px;
+            background-color: #f8f8f8;
+            min-height: 480px;
+        }
+
+        /* ===== SIDEBAR (esquerda) - OCULTA NO MENU INICIAL ===== */
+        .sidebar {
+            width: 210px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding-right: 10px;
+            border-right: 2px solid #000000;
+        }
+
+        .sidebar.hidden-sidebar {
+            display: none !important;
+        }
+
+        .sidebar-title {
+            font-size: 13px;
+            font-weight: bold;
+            color: #222;
+            margin-top: 2px;
+        }
+
+        .form-group-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            position: relative;
+        }
+
+        .form-group-sidebar label {
+            font-size: 12px;
+            color: #555;
+        }
+
+        .printer-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .refresh-btn {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .select-container {
+            position: relative;
+            width: 100%;
+        }
+
+        .select-container select,
+        .select-container input {
+            width: 100%;
+            border: none;
+            border-bottom: 1px solid #777;
+            background: transparent;
+            padding: 3px 18px 3px 0;
+            font-size: 12px;
+            outline: none;
+            color: #222;
+            appearance: none;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+        }
+
+        .select-arrow {
+            position: absolute;
+            right: 2px;
+            bottom: 5px;
+            width: 0;
+            height: 0;
+            border-left: 4px solid transparent;
+            border-right: 4px solid transparent;
+            border-top: 5px solid #555;
+            pointer-events: none;
+        }
+
+        /* ===== PAINEL DIREITO (principal) ===== */
+        .main-panel-border {
+            flex: 1;
+            border: 1px solid #666;
+            padding: 15px 25px 18px 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #f8f8f8;
+        }
+
+        .main-panel-border.full-width {
+            border: 1px solid #666;
+        }
+
+        .panel-title {
+            text-align: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 4px;
+            margin-bottom: 15px;
+        }
+
+        .main-form {
+            display: flex;
+            flex-direction: column;
+            gap: 22px;
+        }
+
+        .form-group-main {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-group-main label {
+            font-size: 13px;
+            color: #333;
+        }
+
+        /* Checkbox com Lacre */
+        .checkbox-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 2px;
+        }
+
+        .checkbox-row input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #6236b8;
+            cursor: pointer;
+        }
+
+        .checkbox-row label {
+            font-size: 13px;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* ===== BOTÕES ===== */
+        .button-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 10px 0;
+            background-color: #6236b8;
+            color: white;
+            border: 1px solid #4f279e;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            text-align: center;
+            transition: background-color 0.15s ease;
+        }
+
+        .btn:hover {
+            background-color: #522aa0;
+        }
+
+        /* Botões do menu (tela 1) */
+        .menu-btn {
+            width: 100%;
+            padding: 12px 0;
+            background-color: #6236b8;
+            color: white;
+            border: 1px solid #4d2998;
+            border-radius: 4px;
+            font-size: 13px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+            transition: background-color 0.15s ease;
+            text-align: center;
+        }
+
+        .menu-btn:hover {
+            background-color: #532c9e;
+        }
+
+        .button-list {
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        /* ===== BARRA DE STATUS ===== */
+        .status-bar {
+            background-color: #ffffff;
+            border-top: 1px solid #000;
+            padding: 4px 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #333;
+        }
+
+        /* ===== UTILITÁRIOS ===== */
+        .hidden {
+            display: none !important;
+        }
+
+        /* ===== MODAL / MENSAGEM ===== */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 999;
+        }
+
+        .modal-box {
+            background: #fff;
+            padding: 30px 40px;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            max-width: 480px;
+            text-align: center;
+            border: 1px solid #aaa;
+        }
+
+        .modal-box p {
+            font-size: 15px;
+            color: #222;
+            line-height: 1.5;
+            margin-bottom: 20px;
+        }
+
+        .modal-box .btn {
+            width: auto;
+            padding: 8px 36px;
+            display: inline-block;
+        }
+
+        /* Info text (Datador) */
+        .info-text {
+            font-size: 10px;
+            color: #555;
+            margin-top: 2px;
+            font-style: italic;
+        }
+
+        /* Estilo para o campo destino na sidebar */
+        .destino-field {
+            border-top: 1px solid #ddd;
+            padding-top: 15px;
+            margin-top: 5px;
+        }
+
+        .destino-field .sidebar-title {
+            font-size: 12px;
+            color: #444;
+            margin-bottom: 8px;
+        }
+
+        /* Grupo de configurações de impressão */
+        .print-settings {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Indicador de processamento da geração da planilha */
+        .processing-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .processing-box {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            max-width: calc(100% - 32px);
+            padding: 22px 28px;
+            background: #fff;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            color: #222;
+            font-size: 15px;
+        }
+        .processing-spinner {
+            width: 22px;
+            height: 22px;
+            flex: 0 0 22px;
+            border: 3px solid #ddd;
+            border-top-color: #6236b8;
+            border-radius: 50%;
+            animation: processing-spin 0.8s linear infinite;
+        }
+        @keyframes processing-spin {
+            to { transform: rotate(360deg); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="window" id="appWindow">
+        <!-- ===== BARRA DE TÍTULO ===== -->
+        <div class="title-bar">
+            <div>BRF Tecnologia, (c) 2025</div>
+            <div class="title-bar-controls">
+                <span>\—</span>
+                <span>\□</span>
+                <span>\✕</span>
+            </div>
+        </div>
+
+        <!-- ===== CABEÇALHO ===== -->
+        <div class="header">
+            <div class="logo">
+                <img src="[https://www.sosdocs.com.br/brand/sosdocs-logo.png](https://www.sosdocs.com.br/brand/sosdocs-logo.png)" alt="SOS Docs" />
+            </div>
+            <div class="header-title">
+                SOSDOCS - Guarda, Gestão e Tecnologia - G5 - GUARDA SIA/DF
+            </div>
+        </div>
+
+        <!-- ===== CONTEÚDO ===== -->
+        <div class="content">
+
+            <!-- ===== SIDEBAR (esquerda) - OCULTA POR PADRÃO ===== -->
+            <div class="sidebar hidden-sidebar" id="sidebarPanel">
+                <!-- ===== CONFIGURAÇÕES DE IMPRESSÃO (MODO PRINT) ===== -->
+                <div id="printSettingsGroup">
+                    <div class="sidebar-title">Configurações de Impressão</div>
+
+                    <!-- Impressora -->
+                    <div class="form-group-sidebar">
+                        <div class="printer-row">
+                            <label>Destino</label>
+                            <svg class="refresh-btn" viewBox="0 0 24 24" fill="#3a8ebd">
+                                <path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/>
+                            </svg>
+                        </div>
+                        <div class="select-container">
+                            <select id="impressoraSelect">
+                                <option value=""></option>
+                                <option value="convencional">Impressora Convencional</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+
+                    <!-- Disco Removível (aparece quando selecionado) -->
+                    <div class="form-group-sidebar" id="discoGroup" style="display:none;">
+                        <label>Disco Removível</label>
+                        <div class="select-container">
+                            <select id="discoSelect">
+                                <option value=""></option>
+                                <option value="Pendrive (E:)">Pendrive (E:)</option>
+                                <option value="Pendrive (F:)">Pendrive (F:)</option>
+                                <option value="Pendrive (G:)">Pendrive (G:)</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                        <div class="info-text" id="datadorInfo" style="display:none;">
+                            Modo Datador: as etiquetas serão exportadas em formato de planilha para o dispositivo selecionado.
+                        </div>
+                    </div>
+
+                    <!-- Rotação -->
+                    <div class="form-group-sidebar" id="rotacaoGroup">
+                        <label>Rotação</label>
+                        <div class="select-container">
+                            <select><option value="BAIXO">BAIXO</option></select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+
+                    <!-- Velocidade -->
+                    <div class="form-group-sidebar" id="velocidadeGroup">
+                        <label>Velocidade</label>
+                        <div class="select-container">
+                            <select><option value="1">1</option></select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+
+                    <!-- Temperatura -->
+                    <div class="form-group-sidebar" id="temperaturaGroup">
+                        <label>Temperatura</label>
+                        <div class="select-container">
+                            <select><option value="1">1</option></select>
+                            <span class="select-arrow"></span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ===== CONFIGURAÇÕES DO DATADOR ===== -->
+                <div id="datadorSettingsGroup" style="display:none;">
+                    <div class="sidebar-title">Configurações do Datador</div>
+                    
+                    <!-- Disco Removível (agora com o rótulo alterado) -->
+                    <div class="form-group-sidebar">
+                        <label>Selecione o Disco Removível</label>
+                        <div class="select-container">
+                            <select id="discoRemovivelSelect">
+                                <option value=""></option>
+                                <option value="Pendrive (E:)">Pendrive (E:)</option>
+                                <option value="Pendrive (F:)">Pendrive (F:)</option>
+                                <option value="Pendrive (G:)">Pendrive (G:)</option>
+                                <option value="Pendrive (H:)">Pendrive (H:)</option>
+                                <option value="Pendrive (I:)">Pendrive (I:)</option>
+                            </select>
+                            <span class="select-arrow"></span>
+                        </div>
+                        <div class="info-text">
+                            Modo Datador: as etiquetas serão exportadas em formato de planilha para o dispositivo selecionado.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ===== PAINEL DIREITO (dinâmico) ===== -->
+            <div class="main-panel-border full-width" id="mainPanel">
+
+                <!-- TELA 1: MENU PRINCIPAL -->
+                <div id="screenMenu">
+                    <div class="panel-title">Selecione uma opção para começar</div>
+                    <div class="button-list">
+                        <button class="menu-btn" data-target="screenPrint">Etiquetas de Caixas e Documentos</button>
+                        <button class="menu-btn">Reimprimir Etiqueta de Caixas e Documentos</button>
+                        <button class="menu-btn">Etiquetas de Endereçamentos</button>
+                        <button class="menu-btn">Etiquetas de Endereços Externos</button>
+                        <button class="menu-btn">Etiquetas de QR Code Usuários</button>
+                        <button class="menu-btn" data-target="screenDatador">Emitir Etiquetas para Datador</button>
+                    </div>
+                </div>
+
+                <!-- TELA 2: IMPRESSÃO DE ETIQUETAS (fluxo existente) -->
+                <div id="screenPrint" class="hidden">
+                    <div>
+                        <div class="panel-title">Impressão de Etiquetas para Objetos</div>
+                        <div class="main-form">
+                            <!-- Cliente -->
+                            <div class="form-group-main">
+                                <label>Cliente</label>
+                                <div class="select-container">
+                                    <select>
+                                        <option value=""></option>
+                                        <option value="Cliente A">Cliente A</option>
+                                        <option value="Cliente B">Cliente B</option>
+                                        <option value="Cliente C">Cliente C</option>
+                                    </select>
+                                    <span class="select-arrow"></span>
+                                </div>
+                            </div>
+
+                            <!-- Tipo de Etiqueta -->
+                            <div class="form-group-main">
+                                <label>Tipo de Etiqueta</label>
+                                <div class="select-container">
+                                    <select id="tipoEtiqueta">
+                                        <option value=""></option>
+                                        <option value="Documento (DC)">Documento (DC)</option>
+                                        <option value="Caixa 20 KG">Caixa 20 KG</option>
+                                        <option value="Caixa Box">Caixa Box</option>
+                                    </select>
+                                    <span class="select-arrow"></span>
+                                </div>
+                            </div>
+
+                            <!-- Checkbox: Caixa com Lacre -->
+                            <div class="form-group-main" id="lacreGroup" style="display:none;">
+                                <div class="checkbox-row">
+                                    <input type="checkbox" id="chkLacre" />
+                                    <label for="chkLacre">Caixa 20 KG com Lacre</label>
+                                </div>
+                            </div>
+
+                            <!-- Modelo Etiqueta -->
+                            <div class="form-group-main">
+                                <label>Modelo Etiqueta</label>
+                                <div class="select-container">
+                                    <select>
+                                        <option value=""></option>
+                                        <option value="Modelo 1">Modelo 1</option>
+                                        <option value="Modelo 2">Modelo 2</option>
+                                    </select>
+                                    <span class="select-arrow"></span>
+                                </div>
+                            </div>
+
+                            <!-- Quantidade -->
+                            <div class="form-group-main">
+                                <label>Quantidade</label>
+                                <div class="select-container">
+                                    <input type="text" value="1" id="quantidadeInput" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn" id="btnImprimir">Imprimir</button>
+                        <button class="btn" id="btnVoltar">Voltar</button>
+                    </div>
+                </div>
+
+                <!-- TELA 3: DATADOR (nova funcionalidade) -->
+                <div id="screenDatador" class="hidden">
+                    <div>
+                        <div class="panel-title">Emitir Etiquetas Para Datador</div>
+                        <div class="main-form">
+                            <!-- Cliente -->
+                            <div class="form-group-main">
+                                <label>Cliente</label>
+                                <div class="select-container">
+                                    <select id="clienteDatador">
+                                        <option value=""></option>
+                                        <option value="Cliente A">Cliente A</option>
+                                        <option value="Cliente B">Cliente B</option>
+                                        <option value="Cliente C">Cliente C</option>
+                                    </select>
+                                    <span class="select-arrow"></span>
+                                </div>
+                            </div>
+
+                            <!-- Tipo de Etiqueta (restrito) -->
+                            <div class="form-group-main">
+                                <label>Tipo de Etiqueta</label>
+                                <div class="select-container">
+                                    <select id="tipoEtiquetaDatador">
+                                        <option value=""></option>
+                                        <option value="Caixa 20 kg (cx)">Caixa 20 kg (CX)</option>
+                                        <option value="Caixa box">Caixa Box (CB)</option>
+                                    </select>
+                                    <span class="select-arrow"></span>
+                                </div>
+                            </div>
+
+                            <!-- Checkbox: Caixa 20 kg com lacre (apenas para Caixa 20 kg) -->
+                            <div class="form-group-main" id="lacreGroupDatador" style="display:none;">
+                                <div class="checkbox-row">
+                                    <input type="checkbox" id="chkLacreDatador" />
+                                    <label for="chkLacreDatador">Caixa 20 kg com lacre</label>
+                                </div>
+                            </div>
+
+                            <!-- Quantidade -->
+                            <div class="form-group-main">
+                                <label>Quantidade</label>
+                                <div class="select-container">
+                                    <input type="text" value="1" id="quantidadeDatador" />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="button-group">
+                        <button class="btn" id="btnGerarDatador">Gerar Planilha</button>
+                        <button class="btn" id="btnVoltarDatador">Voltar</button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- ===== BARRA DE STATUS ===== -->
+        <div class="status-bar">
+            <div>Usuário Logado: guilherme.ribeiro@sosdocs.com.br</div>
+            <div>Versão: 5.5.3.6</div>
+        </div>
+    </div>
+
+
+    <!-- Indicador de processamento da planilha Datador -->
+    <div id="processingOverlay" class="processing-overlay" role="status" aria-live="polite" aria-busy="true">
+        <div class="processing-box">
+            <span class="processing-spinner" aria-hidden="true"></span>
+            <span>Aguarde enquanto a planilha é gerada.</span>
+        </div>
+    </div>
+
+    <!-- ===== MODAL (mensagem de sucesso) ===== -->
+    <div id="successModal" class="modal-overlay" style="display:none;">
+        <div class="modal-box">
+            <p id="modalMessage">Etiquetas geradas com sucesso.<br/>A planilha foi exportada para o disco removível selecionado.</p>
+            <button class="btn" id="modalOkBtn">OK</button>
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            'use strict';
+
+            // ===== ELEMENTOS =====
+            const screenMenu = document.getElementById('screenMenu');
+            const screenPrint = document.getElementById('screenPrint');
+            const screenDatador = document.getElementById('screenDatador');
+            const sidebarPanel = document.getElementById('sidebarPanel');
+            const mainPanel = document.getElementById('mainPanel');
+            
+            const printSettingsGroup = document.getElementById('printSettingsGroup');
+            const datadorSettingsGroup = document.getElementById('datadorSettingsGroup');
+            
+            const tipoEtiqueta = document.getElementById('tipoEtiqueta');
+            const lacreGroup = document.getElementById('lacreGroup');
+            const chkLacre = document.getElementById('chkLacre');
+            
+            const tipoEtiquetaDatador = document.getElementById('tipoEtiquetaDatador');
+            const lacreGroupDatador = document.getElementById('lacreGroupDatador');
+            const chkLacreDatador = document.getElementById('chkLacreDatador');
+            
+            const impressoraSelect = document.getElementById('impressoraSelect');
+            const discoGroup = document.getElementById('discoGroup');
+            const discoSelect = document.getElementById('discoSelect');
+            const datadorInfo = document.getElementById('datadorInfo');
+            
+            const btnImprimir = document.getElementById('btnImprimir');
+            const btnVoltar = document.getElementById('btnVoltar');
+            const btnGerarDatador = document.getElementById('btnGerarDatador');
+            const btnVoltarDatador = document.getElementById('btnVoltarDatador');
+            
+            const successModal = document.getElementById('successModal');
+            const processingOverlay = document.getElementById('processingOverlay');
+            const modalOkBtn = document.getElementById('modalOkBtn');
+            const modalMessage = document.getElementById('modalMessage');
+            
+            const quantidadeInput = document.getElementById('quantidadeInput');
+            const quantidadeDatador = document.getElementById('quantidadeDatador');
+            const discoRemovivelSelect = document.getElementById('discoRemovivelSelect');
+            const clienteDatador = document.getElementById('clienteDatador');
+
+            // ===== CONSTANTES =====
+            const TIPO_DOCUMENTO = 'Documento (DC)';
+            const TIPO_CAIXA_20KG = 'Caixa 20 KG';
+            const TIPO_CAIXA_BOX = 'Caixa Box';
+            const TIPO_CAIXA_20KG_DATADOR = 'Caixa 20 kg (cx)';
+            const TIPO_CAIXA_BOX_DATADOR = 'Caixa box';
+            const IMPRESSORA_DATADOR = 'disco_removivel';
+
+            // Lista completa de tipos
+            const ALL_TYPES = ['', TIPO_DOCUMENTO, TIPO_CAIXA_20KG, TIPO_CAIXA_BOX];
+
+            // ===== FUNÇÕES =====
+
+            // Atualiza as opções do select de Tipo de Etiqueta (fluxo normal)
+            function updateTipoEtiquetaOptions(types) {
+                const currentValue = tipoEtiqueta.value;
+                tipoEtiqueta.innerHTML = '';
+                types.forEach(function(t) {
+                    const opt = document.createElement('option');
+                    opt.value = t;
+                    opt.textContent = t || '';
+                    tipoEtiqueta.appendChild(opt);
+                });
+                if (types.includes(currentValue)) {
+                    tipoEtiqueta.value = currentValue;
+                } else {
+                    tipoEtiqueta.value = '';
+                }
+                tipoEtiqueta.dispatchEvent(new Event('change'));
+            }
+
+            // Mostra/oculta checkbox "Caixa com Lacre" (fluxo normal)
+            function updateLacreVisibility() {
+                const selected = tipoEtiqueta.value;
+                if (selected === TIPO_CAIXA_20KG) {
+                    lacreGroup.style.display = 'block';
+                } else {
+                    lacreGroup.style.display = 'none';
+                    chkLacre.checked = false;
+                }
+            }
+
+            // Mostra/oculta checkbox "Caixa 20 kg com lacre" (datador)
+            function updateLacreDatadorVisibility() {
+                const selected = tipoEtiquetaDatador.value;
+                if (selected === TIPO_CAIXA_20KG_DATADOR) {
+                    lacreGroupDatador.style.display = 'block';
+                } else {
+                    lacreGroupDatador.style.display = 'none';
+                    chkLacreDatador.checked = false;
+                }
+            }
+
+            // Controla a visibilidade da sidebar
+            function toggleSidebar(show) {
+                if (show) {
+                    sidebarPanel.classList.remove('hidden-sidebar');
+                    mainPanel.classList.remove('full-width');
+                } else {
+                    sidebarPanel.classList.add('hidden-sidebar');
+                    mainPanel.classList.add('full-width');
+                }
+            }
+
+            // Controla o que mostrar na sidebar
+            function setSidebarMode(mode) {
+                // Esconde tudo primeiro
+                printSettingsGroup.style.display = 'none';
+                datadorSettingsGroup.style.display = 'none';
+                
+                if (mode === 'print') {
+                    printSettingsGroup.style.display = 'block';
+                    toggleSidebar(true);
+                } else if (mode === 'datador') {
+                    datadorSettingsGroup.style.display = 'block';
+                    toggleSidebar(true);
+                } else {
+                    toggleSidebar(false);
+                }
+            }
+
+            // Gera Identificadores SOS no formato correto
+            function generateSOSIdentifiers(count) {
+                const identifiers = [];
+                const prefix = 'CB99999DG5';
+                const suffix = 'SOS';
+                const startNumber = 597;
+
+                for (let i = 0; i < count; i++) {
+                    const number = startNumber + i;
+                    const paddedNumber = String(number).padStart(9, '0');
+                    identifiers.push(prefix + paddedNumber + suffix);
+                }
+                return identifiers;
+            }
+
+            // Gera e baixa a planilha no formato XLS (sem cabeçalho, apenas os identificadores)
+            function downloadSpreadsheet(discoName) {
+                const qtd = parseInt(quantidadeDatador.value, 10) || 1;
+                const identifiers = generateSOSIdentifiers(qtd);
+
+                // Cria uma tabela HTML para formato XLS - sem cabeçalho, apenas os dados
+                let htmlContent = '<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel" xmlns="http://www.w3.org/TR/REC-html40">';
+                htmlContent += '<head><meta charset="UTF-8"><!--[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>Identificadores</x:Name><x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->';
+                htmlContent += '<style>td { mso-number-format:"\\@"; }</style>';
+                htmlContent += '</head><body>';
+                htmlContent += '<table border="0" cellpadding="2" cellspacing="0">';
+                
+                // Apenas os dados, sem cabeçalho
+                identifiers.forEach(id => {
+                    htmlContent += `<tr><td>${id}</td></tr>`;
+                });
+                
+                htmlContent += '</table></body></html>';
+
+                // Gera nome do arquivo: Datador_DDMMAAAA_HHMM.XLS
+                const now = new Date();
+                const dia = String(now.getDate()).padStart(2, '0');
+                const mes = String(now.getMonth() + 1).padStart(2, '0');
+                const ano = now.getFullYear();
+                const horas = String(now.getHours()).padStart(2, '0');
+                const minutos = String(now.getMinutes()).padStart(2, '0');
+                const fileName = `Datador_${dia}${mes}${ano}_${horas}${minutos}.XLS`;
+
+                // Cria o blob com tipo application/vnd.ms-excel para XLS
+                const blob = new Blob([htmlContent], { type: 'application/vnd.ms-excel;charset=utf-8' });
+                const link = document.createElement('a');
+                const url = URL.createObjectURL(blob);
+                link.setAttribute('href', url);
+                link.setAttribute('download', fileName);
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                URL.revokeObjectURL(url);
+            }
+
+            // ===== EVENTOS =====
+
+            // 1. Impressora: controla visibilidade do disco
+            impressoraSelect.addEventListener('change', function() {
+                const isDatador = (this.value === IMPRESSORA_DATADOR);
+
+                if (isDatador) {
+                    discoGroup.style.display = 'block';
+                    datadorInfo.style.display = 'block';
+                    updateTipoEtiquetaOptions(ALL_TYPES);
+                } else {
+                    discoGroup.style.display = 'none';
+                    datadorInfo.style.display = 'none';
+                    updateTipoEtiquetaOptions(ALL_TYPES);
+                    discoSelect.value = '';
+                }
+            });
+
+            // 2. Tipo de Etiqueta (normal): controla checkbox "Caixa com Lacre"
+            tipoEtiqueta.addEventListener('change', function() {
+                updateLacreVisibility();
+            });
+
+            // 3. Tipo de Etiqueta (datador): controla checkbox "Caixa 20 kg com lacre"
+            tipoEtiquetaDatador.addEventListener('change', function() {
+                updateLacreDatadorVisibility();
+            });
+
+            // 4. Botão Imprimir (fluxo normal)
+            btnImprimir.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                if (!impressoraSelect.value) {
+                    alert('Selecione uma Impressora.');
+                    return;
+                }
+
+                if (impressoraSelect.value === IMPRESSORA_DATADOR) {
+                    if (!discoSelect.value) {
+                        alert('Selecione um Disco Removível.');
+                        return;
+                    }
+                }
+
+                if (!tipoEtiqueta.value) {
+                    alert('Selecione um Tipo de Etiqueta.');
+                    return;
+                }
+
+                const qtd = parseInt(quantidadeInput.value, 10);
+                if (isNaN(qtd) || qtd < 1) {
+                    alert('Informe uma quantidade válida (mínimo 1).');
+                    return;
+                }
+
+                modalMessage.innerHTML = 'Etiquetas geradas com sucesso!';
+                successModal.style.display = 'flex';
+            });
+
+            // 5. Voltar ao menu (fluxo normal)
+            btnVoltar.addEventListener('click', function(e) {
+                e.preventDefault();
+                screenPrint.classList.add('hidden');
+                screenMenu.classList.remove('hidden');
+                setSidebarMode('menu');
+            });
+
+            // 6. Botão Gerar Planilha (datador)
+            btnGerarDatador.addEventListener('click', function(e) {
+                e.preventDefault();
+
+                // Validar Cliente
+                if (!clienteDatador.value) {
+                    alert('Selecione um Cliente.');
+                    return;
+                }
+
+                // Validar Tipo de Etiqueta
+                if (!tipoEtiquetaDatador.value) {
+                    alert('Selecione um Tipo de Etiqueta.');
+                    return;
+                }
+
+                // Validar Quantidade
+                const qtd = parseInt(quantidadeDatador.value, 10);
+                if (isNaN(qtd) || qtd < 1) {
+                    alert('Informe uma quantidade válida (mínimo 1).');
+                    return;
+                }
+
+                // Validar Disco Removível
+                if (!discoRemovivelSelect.value) {
+                    alert('Selecione um Disco Removível.');
+                    return;
+                }
+
+                // Exibir o indicador antes de iniciar a geração.
+                processingOverlay.style.display = 'flex';
+                btnGerarDatador.disabled = true;
+
+                // Simular o processamento por aproximadamente 5 segundos.
+                setTimeout(function() {
+                    try {
+                        downloadSpreadsheet(discoRemovivelSelect.value);
+
+                        // Encerrar o processamento e exibir a confirmação.
+                        processingOverlay.style.display = 'none';
+                        modalMessage.innerHTML = 'Planilha gerada com sucesso!<br/>Os identificadores SOS foram salvos no disco removível selecionado.';
+                        successModal.style.display = 'flex';
+                    } catch (error) {
+                        console.error('Erro ao gerar a planilha Datador:', error);
+                        processingOverlay.style.display = 'none';
+                        alert('Não foi possível gerar a planilha. Tente novamente.');
+                    } finally {
+                        btnGerarDatador.disabled = false;
+                    }
+                }, 5000);
+            });
+
+            // 7. Voltar ao menu (datador)
+            btnVoltarDatador.addEventListener('click', function(e) {
+                e.preventDefault();
+                screenDatador.classList.add('hidden');
+                screenMenu.classList.remove('hidden');
+                setSidebarMode('menu');
+            });
+
+            // 8. Botões do menu principal
+            const openPrintButtons = document.querySelectorAll('[data-target="screenPrint"]');
+            openPrintButtons.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    screenMenu.classList.add('hidden');
+                    screenPrint.classList.remove('hidden');
+                    setSidebarMode('print');
+                    chkLacre.checked = false;
+                    updateLacreVisibility();
+                });
+            });
+
+            // Botão do datador
+            const openDatadorButtons = document.querySelectorAll('[data-target="screenDatador"]');
+            openDatadorButtons.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    screenMenu.classList.add('hidden');
+                    screenDatador.classList.remove('hidden');
+                    setSidebarMode('datador');
+                    // Resetar campos
+                    clienteDatador.value = '';
+                    tipoEtiquetaDatador.value = '';
+                    quantidadeDatador.value = '1';
+                    discoRemovivelSelect.value = '';
+                    chkLacreDatador.checked = false;
+                    lacreGroupDatador.style.display = 'none';
+                });
+            });
+
+            // Outros botões do menu - sem ação
+            const otherMenuButtons = document.querySelectorAll('.menu-btn:not([data-target])');
+            otherMenuButtons.forEach(function(btn) {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                });
+            });
+
+            // 9. Modal: fechar
+            modalOkBtn.addEventListener('click', function() {
+                successModal.style.display = 'none';
+            });
+
+            successModal.addEventListener('click', function(e) {
+                if (e.target === this) {
+                    this.style.display = 'none';
+                }
+            });
+
+            // ===== INICIALIZAÇÃO =====
+            impressoraSelect.value = '';
+            discoGroup.style.display = 'none';
+            datadorInfo.style.display = 'none';
+            setSidebarMode('menu'); // Menu inicial: sidebar oculta
+            updateTipoEtiquetaOptions(ALL_TYPES);
+            updateLacreVisibility();
+            updateLacreDatadorVisibility();
+
+            console.log('Aplicação inicializada com sucesso.');
+        })();
+    </script>
+
+</body>
+</html>
